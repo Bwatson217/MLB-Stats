@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#0b1220" />
+  <title>MLB Edge Board</title>
+  <link rel="manifest" href="manifest.webmanifest" />
+  <link rel="apple-touch-icon" href="icons/icon-192.png" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="app-header">
+    <div>
+      <h1>MLB Edge Board</h1>
+      <p class="subhead">Sortable MLB batting and pitching stats with projection cards.</p>
+    </div>
+    <button id="themeToggle" class="secondary-btn" aria-label="Toggle contrast mode">High Contrast</button>
+  </header>
+
+  <main class="layout">
+    <section class="controls card" aria-labelledby="filtersHeading">
+      <h2 id="filtersHeading">Filters</h2>
+      <div class="grid-two">
+        <label>
+          Season
+          <select id="seasonSelect" aria-label="Season"></select>
+        </label>
+
+        <label>
+          Team
+          <select id="teamSelect" aria-label="Team selector">
+            <option value="">Loading teams…</option>
+          </select>
+        </label>
+      </div>
+
+      <div class="grid-two">
+        <label>
+          Search player
+          <input id="searchInput" type="search" placeholder="Type a player name" aria-label="Search player name" />
+        </label>
+
+        <label>
+          View
+          <select id="viewSelect" aria-label="Choose batting or pitching">
+            <option value="hitting">Batting</option>
+            <option value="pitching">Pitching</option>
+          </select>
+        </label>
+      </div>
+
+      <div class="grid-two">
+        <label>
+          Projection mode
+          <select id="projectionMode" aria-label="Projection mode selector">
+            <option value="next">Next game estimates</option>
+            <option value="ros">Rest of season pace</option>
+          </select>
+        </label>
+
+        <label>
+          Favorites only
+          <select id="favoritesOnly" aria-label="Favorites only toggle">
+            <option value="no">Show all players</option>
+            <option value="yes">Only favorites</option>
+          </select>
+        </label>
+      </div>
+
+      <div class="grid-two">
+        <label>
+          Text size
+          <input id="fontRange" type="range" min="15" max="22" step="1" value="17" aria-label="Text size" />
+        </label>
+
+        <div class="status-wrap">
+          <div id="status" class="status" aria-live="polite">Loading teams…</div>
+          <button id="refreshBtn" class="primary-btn">Refresh Data</button>
+        </div>
+      </div>
+
+      <details class="explain-box">
+        <summary>How projections work</summary>
+        <p>
+          This app makes simple model-based estimates from MLB stats only. It blends current season form,
+          prior season production, and career baseline, then adjusts the output by recent usage.
+          These are informational estimates only, not guarantees.
+        </p>
+      </details>
+    </section>
+
+    <section class="table-card card" aria-labelledby="tableHeading">
+      <div class="table-topline">
+        <h2 id="tableHeading">Team board</h2>
+        <div id="tableMeta" class="muted"></div>
+      </div>
+      <div class="table-wrap">
+        <table id="statsTable">
+          <thead></thead>
+          <tbody></tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <dialog id="playerDialog" class="player-dialog">
+    <div class="dialog-inner">
+      <form method="dialog" class="dialog-close-wrap">
+        <button class="secondary-btn">Close</button>
+      </form>
+      <section id="playerDetail"></section>
+    </div>
+  </dialog>
+
+  <template id="playerTemplate">
+    <article class="player-card-detail">
+      <div class="detail-head">
+        <div>
+          <h2 class="player-name"></h2>
+          <p class="player-meta"></p>
+        </div>
+        <button class="favorite-btn"></button>
+      </div>
+      <div class="detail-grid">
+        <section>
+          <h3>Current season</h3>
+          <div class="mini-grid current-season"></div>
+        </section>
+        <section>
+          <h3>Projection card</h3>
+          <div class="mini-grid projection-grid"></div>
+        </section>
+        <section>
+          <h3>Context</h3>
+          <div class="mini-grid context-grid"></div>
+        </section>
+      </div>
+      <section>
+        <h3>Model notes</h3>
+        <p class="model-notes"></p>
+      </section>
+    </article>
+  </template>
+
+  <script src="app.js"></script>
+</body>
+</html>
